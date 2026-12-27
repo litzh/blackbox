@@ -1,0 +1,148 @@
+{
+  "name": "blackbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./build": "./tools/build.mjs",
+    "./custom-rule": {
+      "types": "./dist/custom-rule.d.ts",
+      "default": "./dist/custom-rule.js"
+    },
+    "./exam": {
+      "types": "./dist/exam.d.ts",
+      "default": "./dist/exam.js"
+    },
+    "./examples": {
+      "types": "./dist/examples.d.ts",
+      "default": "./dist/examples.js"
+    },
+    "./forge": {
+      "types": "./dist/forge.d.ts",
+      "default": "./dist/forge.js"
+    },
+    "./forge/play": {
+      "types": "./dist/forge/play.d.ts",
+      "default": "./dist/forge/play.js"
+    },
+    "./forge/worker": {
+      "types": "./dist/forge/worker.d.ts",
+      "default": "./dist/forge/worker.js"
+    },
+    "./package.json": "./package.json",
+    "./program": {
+      "types": "./dist/blackbox-program.d.ts",
+      "default": "./dist/blackbox-program.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    },
+    "./puzzles": {
+      "types": "./dist/puzzles.d.ts",
+      "default": "./dist/puzzles.js"
+    },
+    "./record": {
+      "types": "./dist/record.d.ts",
+      "default": "./dist/record.js"
+    },
+    "./replay": {
+      "types": "./dist/replay.d.ts",
+      "default": "./dist/replay.js"
+    },
+    "./runner": {
+      "types": "./dist/runner/index.d.ts",
+      "default": "./dist/runner/index.js"
+    },
+    "./sandbox/browser": {
+      "types": "./dist/sandbox/browser.d.ts",
+      "default": "./dist/sandbox/browser.js"
+    },
+    "./sandbox/check": {
+      "types": "./dist/sandbox/check.d.ts",
+      "default": "./dist/sandbox/check.js"
+    },
+    "./sandbox/node": {
+      "types": "./dist/sandbox/node.d.ts",
+      "default": "./dist/sandbox/node.js"
+    },
+    "./sandbox/vm": {
+      "types": "./dist/sandbox/vm.d.ts",
+      "default": "./dist/sandbox/vm.js"
+    },
+    "./selftest": {
+      "types": "./dist/selftest.d.ts",
+      "default": "./dist/selftest.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./ui/style.css": "./dist/ui/style.css",
+    "./version": {
+      "types": "./dist/version.d.ts",
+      "default": "./dist/version.js"
+    }
+  },
+  "bin": {
+    "blackbox": "dist/runner/cli.js"
+  },
+  "files": [
+    "dist",
+    "kit",
+    "tools/build.mjs"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && tsc -p tsconfig.check.json",
+    "dev": "npm run build && vite apps/web",
+    "build:web": "npm run build && vite build apps/web",
+    "test:web": "npm run build && playwright test --config apps/web/playwright.config.ts",
+    "play": "node tools/build.mjs --if-needed && node dist/runner/cli.js play",
+    "batch": "node tools/build.mjs --if-needed && node dist/runner/cli.js batch",
+    "test:install": "node tools/build.mjs --if-needed && node tools/test-install.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "~5.9.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.577.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@playwright/test": "^1.61.1",
+    "vite": "8.4.4"
+  },
+  "description": "BlackBox · 黑盒解谜、自动玩家、出题工坊与回放",
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.577.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "quickjs-wasi": "3.6.2"
+  }
+}
